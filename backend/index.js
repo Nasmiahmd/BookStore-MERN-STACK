@@ -3,6 +3,9 @@ import { PORT, mongoDBURL } from './config.js';
 import mongoose, { Mongoose } from 'mongoose';
 import { Book } from './model/bookModel.js';
 
+import dns from "node:dns/promises";
+dns.setServers(["1.1.1.1"]);
+
 const app = express();
 
 // Middleware for parsing request body
