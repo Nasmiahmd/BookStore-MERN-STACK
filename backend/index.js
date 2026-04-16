@@ -49,6 +49,19 @@ app.get('/books', async(request, response) => {
     }
 })
 
+// Route for get Book by id from databases
+app.get('/book/:id', async(request, response) => {
+    try{
+        const { id } = request.params;
+
+        const books = await Book.findById(id);
+        return response.status(200).send(books);
+    }catch(error){
+        console.log(error.message);
+        response.status(404).send({message: error.message})
+    }
+})
+
 mongoose.connect(mongoDBURL)
 .then(()=>{
     console.log('APP Connected to Databases');
