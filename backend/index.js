@@ -17,7 +17,6 @@ app.get('/', (request, response)=>{
 // Route for save New Book
 app.post('/book', async(request, response) => {
     try{
-
         if(!request.body.title || !request.body.author || !request.body.publishYear){
             return response.status(404).send({message: "Send all required fields: title, author, publishYear"})
         }
@@ -59,6 +58,29 @@ app.get('/book/:id', async(request, response) => {
     }catch(error){
         console.log(error.message);
         response.status(404).send({message: error.message})
+    }
+})
+
+
+// Route for update Book by id
+app.put('/book/:id', async(request, response) => {
+    try{
+        if(!request.body.title || !request.body.author || !request.body.publishYear){
+            return response.status(404).send({message: "Send all required fields: title, author, publishYear"})
+        }
+        const { id } = request.params;
+
+        const result = await Book.findByIdAndUpdate (id, request.body);
+
+        if(!result){
+            return response.status(404).send({message: "Book Not Found"});
+        }
+
+        return response.status(200).send({message: "Book Updated Successfully"});
+
+    }catch(error){
+        console.log(error.message);
+        response.status(500).send({message: error.message})
     }
 })
 
