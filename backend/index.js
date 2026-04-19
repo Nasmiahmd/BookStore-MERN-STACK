@@ -4,13 +4,20 @@ import mongoose, { Mongoose } from 'mongoose';
 import { Book } from './model/bookModel.js';
 import booksRoute from './routes/booksRoute.js';
 
-import dns from "node:dns/promises";
-dns.setServers(["1.1.1.1"]);
+// import dns from "node:dns/promises";
+// dns.setServers(["1.1.1.1"]);
 
 const app = express();
 
 // Middleware for parsing request body
 app.use(express.json());
+
+// Middleware for handling CROS Polley
+app.use(cros{
+    origin: 'http://localhost:5555',
+    method: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders:['Content-Type']
+})
 
 app.get('/', (request, response)=>{
     // console.log(request);
