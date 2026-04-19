@@ -13,11 +13,11 @@ const app = express();
 app.use(express.json());
 
 // Middleware for handling CROS Polley
-app.use(cros{
+app.use(cros({
     origin: 'http://localhost:5555',
     method: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders:['Content-Type']
-})
+}))
 
 app.get('/', (request, response)=>{
     // console.log(request);
