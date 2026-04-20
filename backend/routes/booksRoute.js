@@ -43,7 +43,7 @@ router.get('/:id', async (request, response) => {
         const { id } = request.params;
 
         const books = await Book.findById(id);
-        return response.status(200).send(books);
+        return response.status(200).json({ data: book });
     } catch (error) {
         console.log(error.message);
         response.status(404).send({ message: error.message })
