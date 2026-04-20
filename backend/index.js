@@ -3,9 +3,10 @@ import { PORT, mongoDBURL } from './config.js';
 import mongoose, { Mongoose } from 'mongoose';
 import { Book } from './model/bookModel.js';
 import booksRoute from './routes/booksRoute.js';
+import cors from 'cors';
 
-// import dns from "node:dns/promises";
-// dns.setServers(["1.1.1.1"]);
+import dns from "node:dns/promises";
+dns.setServers(["1.1.1.1"]);
 
 const app = express();
 
@@ -13,11 +14,14 @@ const app = express();
 app.use(express.json());
 
 // Middleware for handling CROS Polley
-app.use(cros({
-    origin: 'http://localhost:5555',
-    method: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders:['Content-Type']
-}))
+// Option 1: Allow All Origins with default of cors(*)
+app.use(cors());
+// Option 2: Allow custom Origins
+// app.use(cors({
+//     origin: 'http://localhost:5555',
+//     method: ['GET', 'POST', 'PUT', 'DELETE'],
+//     allowedHeaders:['Content-Type']
+// }))
 
 app.get('/', (request, response)=>{
     // console.log(request);
