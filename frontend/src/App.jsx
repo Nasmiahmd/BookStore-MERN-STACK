@@ -1,10 +1,10 @@
 import React from 'react'
 import { Routes, Route } from "react-router-dom";
 import Home from './pages/Home';
-import CreateBooks from './pages/CreateBooks';
-import DeleteBooks from './pages/DeleteBooks';
-import ShowBooks from './pages/ShowBooks';
-import EditBooks from './pages/EditBooks';
+import CreateBooks from './pages/CreateBook';
+import DeleteBooks from './pages/DeleteBook';
+import ShowBooks from './pages/ShowBook';
+import EditBooks from './pages/EditBook';
 
 
 function App() {

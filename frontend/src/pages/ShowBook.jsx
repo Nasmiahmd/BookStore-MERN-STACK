@@ -14,7 +14,7 @@ const ShowBooks = () => {
     axios.get(`http://localhost:5555/books/${id}`)
     .then((response) => {
       console.log(response.data);
-      setBook(response.data)
+      setBook(response.data.data)
       setLoading(false)
     })
     .catch((error) => {
